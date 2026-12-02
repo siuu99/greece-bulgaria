@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>그리스·불가리아 문화·언어 체험관 | HUFS</title>
+  <style>
+    :root {
+      --bg: #0b1320;
+      --card: rgba(19, 31, 51, 0.88);
+      --card-hover: rgba(26, 42, 68, 0.95);
+      --accent: #e5b84b;
+      --blue: #3b82f6;
+      --rose: #e11d48;
+      --green: #10b981;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background-color: #0b1320;
+      background-image: url('bg-pattern.png');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 19, 32, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--text);
+      font-weight: 400;
+      font-size: 0.9rem;
+      margin-left: 6px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 84px 20px 60px;
+      background: radial-gradient(circle at top, rgba(59, 130, 246, 0.16), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(225, 29, 72, 0.10), transparent 50%);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(229, 184, 75, 0.15);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto 28px;
+      font-size: 1.05rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-size: 0.96rem;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1320;
+    }
+
+    .btn-outline {
+      background: rgba(11, 19, 32, 0.5);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 20px;
+    }
+
+    .sec-title {
+      font-size: 1.85rem;
+      margin-bottom: 8px;
+    }
+
+    .sec-sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* Suno Player */
+    .suno-box {
+      background: linear-gradient(135deg, rgba(22, 36, 61, 0.9), rgba(30, 41, 59, 0.9));
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(229, 184, 75, 0.35);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .suno-info h3 {
+      color: var(--accent);
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .suno-info p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0b1320;
+      border-color: var(--accent);
+    }
+
+    /* Exhibition Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+
+    .card-thumb {
+      height: 165px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .card-thumb .emoji {
+      font-size: 3.1rem;
+      z-index: 1;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .card-thumb .native-bg {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #fff;
+      z-index: 1;
+    }
+
+    .card-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    .country-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(11, 19, 32, 0.78);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+
+    .bg-gr-blue {
+      background: linear-gradient(135deg, #1d4ed8, #38bdf8);
+    }
+
+    .bg-gr-sea {
+      background: linear-gradient(135deg, #0369a1, #0f172a);
+    }
+
+    .bg-gr-gold {
+      background: linear-gradient(135deg, #b45309, #f59e0b);
+    }
+
+    .bg-bg-rose {
+      background: linear-gradient(135deg, #be123c, #fb7185);
+    }
+
+    .bg-bg-green {
+      background: linear-gradient(135deg, #15803d, #0f766e);
+    }
+
+    .bg-bg-plum {
+      background: linear-gradient(135deg, #6d28d9, #be185d);
+    }
+
+    .card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .card-body h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .card-body p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      flex: 1;
+    }
+
+    .card-more {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-bg.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #131f33;
+      border: 1px solid rgba(229, 184, 75, 0.45);
+      border-radius: 18px;
+      max-width: 600px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-cat {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .modal h3 {
+      font-size: 1.45rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .modal-native {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .modal p {
+      color: var(--text);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+
+    .modal .point-box {
+      background: rgba(229, 184, 75, 0.1);
+      border-left: 3px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #fde68a;
+      margin-bottom: 14px;
+    }
+
+    .modal .keyword {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: #fff;
+    }
+
+    /* Game Section */
+    .game-wrap {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .hud span {
+      color: var(--accent);
+    }
+
+    canvas {
+      background: linear-gradient(180deg, #071124 0%, #102542 100%);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      max-width: 100%;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .game-controls {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .game-guide {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      background: rgba(11, 19, 32, 0.75);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">HELLAS & BULGARIA <span>그리스·불가리아 문화·언어 체험관</span></div>
+    <nav>
+      <a href="#suno">AI 사운드</a>
+      <a href="#exhibition">온라인 전시관</a>
+      <a href="#game">전공 단어 게임</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="badge">한국외대 그리스·불가리아학과 기말 프로젝트</div>
+    <h1>지중해와 발칸을 잇는<br>디지털 문화·언어 체험관</h1>
+    <p>그리스와 불가리아의 대표 관광지, 요거트를 비롯한 전통 음식, 고유한 문화·역사, 그리고 언어·문자를 한눈에 탐색하고 게임으로 복습할 수 있는 인터랙티브 웹페이지입니다.</p>
+    <div class="btn-group">
+      <a href="#exhibition" class="btn btn-primary">전시관 관람하기</a>
+      <a href="#game" class="btn btn-outline">단어 게임 시작하기</a>
+    </div>
+  </div>
+
+  <!-- 1. Suno AI -->
+  <section id="suno">
+    <h2 class="sec-title">🎵 Suno AI 테마 사운드</h2>
+    <p class="sec-sub">그리스 지중해 어쿠스틱과 불가리아 발칸 민속 선율을 결합해 Suno AI로 직접 생성한 전시관 전용 BGM입니다.</p>
+    <div class="suno-box">
+      <div class="suno-info">
+        <h3>Now Playing: Aegean to Balkan (Suno AI)</h3>
+        <p>전시관을 둘러보거나 게임을 플레이할 때 재생 버튼을 눌러 분위기를 함께 느껴보세요.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end;">
+        <iframe src="https://suno.com/embed/9a50062e-e7dd-47d2-99a1-18bdff576214" width="360" height="120"
+          frameborder="0" allow="autoplay; encrypted-media" style="border-radius: 12px; max-width: 100%;"></iframe>
+        <a href="https://suno.com/s/Boi8p4uGhkr5S5uL" target="_blank" class="btn btn-outline"
+          style="padding: 6px 14px; font-size: 0.85rem;">
+          Suno에서 직접 듣기 ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Online Exhibition -->
+  <section id="exhibition">
+    <h2 class="sec-title">🏛️ 온라인 문화·전공 전시관</h2>
+    <p class="sec-sub">카테고리 버튼을 눌러 주제별로 골라보고, 각 카드를 클릭하면 원어 표기와 전공 해설을 자세히 확인할 수 있습니다.</p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterCards('all', this)">전체 보기 (12)</button>
+      <button class="filter-btn" onclick="filterCards('place', this)">🏛️ 관광지 (4)</button>
+      <button class="filter-btn" onclick="filterCards('food', this)">🍽️ 음식·요거트 (4)</button>
+      <button class="filter-btn" onclick="filterCards('culture', this)">🎭 문화·역사 (2)</button>
+      <button class="filter-btn" onclick="filterCards('lang', this)">📜 언어·문자 (2)</button>
+    </div>
+
+    <div class="grid" id="exhibitionGrid"></div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal-bg" id="modalBg" onclick="closeModal(event)">
+    <div class="modal">
+      <button class="close-btn" onclick="document.getElementById('modalBg').classList.remove('active')">×</button>
+      <div class="modal-cat" id="mCat"></div>
+      <h3 id="mTitle"></h3>
+      <div class="modal-native" id="mNative"></div>
+      <p id="mDesc"></p>
+      <div class="point-box" id="mPoint"></div>
+      <div class="keyword" id="mKey"></div>
+    </div>
+  </div>
+
+  <!-- 3. Word Game -->
+  <section id="game">
+    <h2 class="sec-title">✈️ 그리스·불가리아 전공 단어 슈팅 게임</h2>
+    <p class="sec-sub">하늘에서 내려오는 단어 구름 중 <strong>그리스·불가리아 관련 단어만</strong> 미사일로 맞추세요! 비전공 단어를 맞추면 감점됩니다.</p>
+    <div class="game-wrap">
+      <div class="hud">
+        <div>점수: <span id="scoreEl">0</span></div>
+        <div>남은 비행기: <span id="livesEl">✈️✈️✈️</span></div>
+        <div>전공 정답: <span id="goodEl">0</span></div>
+        <div>비전공 오답: <span id="badEl">0</span></div>
+      </div>
+      <canvas id="gameCanvas" width="760" height="440"></canvas>
+      <div class="game-controls">
+        <button class="btn btn-primary" id="startBtn" onclick="startGame()">게임 시작 / 다시 하기</button>
+        <button class="btn btn-outline" onclick="togglePause()">일시정지</button>
+      </div>
+      <div class="game-guide">조작법: <strong>← / → 방향키</strong> 이동 · <strong>Space</strong> 미사일 발사 (작은 구름일수록 높은 점수!)</div>
+    </div>
+  </section>
+
+  <footer>
+    한국외국어대학교 국가전략언어대학 그리스·불가리아학과 · Vibe Coding + Suno AI + GitHub & Netlify
+  </footer>
+
+  <script>
+    // --- 1. Exhibition Data (12 items across 4 categories) ---
+    const exhibits = [
+      // 관광지 (place)
+      {
+        cat: 'place', catLabel: '🏛️ 관광지 · 유적', country: '🇬🇷 GREECE',
+        emoji: '🏛️', bg: 'bg-gr-blue', img: '1.png',
+        title: '아크로폴리스 & 파르테논 신전',
+        native: 'Ακρόπολη & Παρθενώνας (아크로폴리 & 파르테노나스)',
+        short: '고대 아테네 민주주의와 서양 건축 미학의 정점을 보여주는 유네스코 세계유산입니다.',
+        desc: '기원전 5세기 페리클레스 시대에 지혜의 여신 아테나에게 바쳐진 신전입니다. 도리아식 기둥의 미세한 배흘림(엔타시스) 기법을 통해 시각적 완벽함을 구현했으며, 고대 그리스 폴리스의 정치·종교·예술이 집약된 공간입니다.',
+        point: '💡 전공 포인트: 아크로폴리스(Acropolis)는 그리스어로 "높은(Akros) 도시(Polis)"라는 뜻입니다.',
+        key: '핵심 키워드: 아테네, 아크로폴리스, 파르테논, 도리아식, 아테나 여신'
+      },
+      {
+        cat: 'place', catLabel: '🏛️ 관광지 · 지중해', country: '🇬🇷 GREECE',
+        emoji: '🌊', bg: 'bg-gr-sea', img: '2.png',
+        title: '산토리니와 에게해 섬들',
+        native: 'Σαντορίνη & Αιγαίο Πέλαγος (산토리니 & 에게오 펠라고스)',
+        short: '화산 폭발로 형성된 칼데라 절벽 위 하얀 집과 파란 돔이 어우러진 지중해의 보석입니다.',
+        desc: '키클라데스 제도에 속한 산토리니는 기원전 1600년경 대규모 화산 폭발로 지금의 초승달 모양 지형이 만들어졌습니다. 강한 지중해 햇빛을 반사하기 위해 벽을 하얗게 칠한 전통 건축 양식이 특징이며, 이아(Oia) 마을의 일몰은 세계 3대 석양으로 꼽힙니다.',
+        point: '💡 전공 포인트: 고대 미노아 문명의 흔적인 "아크로티리(Akrotiri)" 유적지가 산토리니에 보존되어 있습니다.',
+        key: '핵심 키워드: 산토리니, 에게해, 키클라데스, 칼데라, 아크로티리'
+      },
+      {
+        cat: 'place', catLabel: '🏛️ 관광지 · 세계유산', country: '🇧🇬 BULGARIA',
+        emoji: '⛪', bg: 'bg-bg-green', img: '3.png',
+        title: '릴라 수도원 (Rila Monastery)',
+        native: 'Рилски манастир (릴스키 마나스티르)',
+        short: '불가리아 정교회의 정신적 지주이자 오스만 지배기 민족 정체성을 지켜낸 성지입니다.',
+        desc: '10세기 성 이반 릴스키가 세운 불가리아 최대의 수도원으로, 유네스코 세계문화유산에 등재되어 있습니다. 흑백 줄무늬 아치와 화려한 프레스코 벽화가 압권이며, 약 500년간의 오스만 제국 통치 시절에도 불가리아어와 문화를 보존한 민족 부흥의 중심지였습니다.',
+        point: '💡 전공 포인트: 불가리아 지폐와 동전에도 등장할 만큼 불가리아인들이 가장 자랑스러워하는 문화유산입니다.',
+        key: '핵심 키워드: 릴라 수도원, 불가리아 정교회, 프레스코화, 유네스코'
+      },
+      {
+        cat: 'place', catLabel: '🏛️ 관광지 · 역사도시', country: '🇧🇬 BULGARIA',
+        emoji: '🏟️', bg: 'bg-bg-plum', img: '4.png',
+        title: '플로브디프 & 고대 로마 극장',
+        native: 'Пловдив (플로브디프)',
+        short: '유럽에서 가장 오래된 현존 도시 중 하나로, 트라키아·로마·오스만 문화가 공존합니다.',
+        desc: '불가리아 제2의 도시 플로브디프는 약 8,000년의 역사를 지닌 도시입니다. 2세기 로마 황제 트라야누스 시대에 세워진 대리석 원형 극장이 지금도 오페라와 콘서트장으로 쓰이고 있으며, 19세기 불가리아 민족 부흥기 가옥들이 늘어선 올드타운이 유명합니다.',
+        point: '💡 전공 포인트: 2019년 불가리아 최초로 "유럽 문화 수도(European Capital of Culture)"로 선정되었습니다.',
+        key: '핵심 키워드: 플로브디프, 로마 원형 극장, 7개의 언덕, 올드타운'
+      },
+
+      // 음식 (food)
+      {
+        cat: 'food', catLabel: '🍽️ 음식 · 대표 발효식품', country: '🇧🇬 BULGARIA',
+        emoji: '🥣', bg: 'bg-bg-green', img: '5.png',
+        title: '불가리아 전통 요거트 (키셀로 믈랴코)',
+        native: 'Кисело мляко (키셀로 믈랴코)',
+        short: '세계 장수 연구의 시초가 된 불가리아의 국민 식품이자 유산균의 본고장입니다.',
+        desc: '불가리아어로 "신 우유"를 뜻하는 키셀로 믈랴코는 불가리아 특유의 기후와 토양에서 자생하는 유산균 "락토바실러스 불가리쿠스(Lactobacillus bulgaricus)"로 발효됩니다. 20세기 초 노벨상 수상자 메치니코프가 불가리아 농민들의 장수 비결로 이 요거트를 지목하면서 전 세계에 알려졌습니다.',
+        point: '💡 전공 포인트: 요거트에 오이·마늘·딜·호두를 넣어 차갑게 먹는 불가리아 여름 냉수프 "타라토르(Таратор)"도 필수 메뉴입니다!',
+        key: '핵심 키워드: 키셀로 믈랴코, 락토바실러스 불가리쿠스, 타라토르, 장수 식품'
+      },
+      {
+        cat: 'food', catLabel: '🍽️ 음식 · 지중해 식단', country: '🇬🇷 GREECE',
+        emoji: '🍯', bg: 'bg-gr-blue', img: '6.png',
+        title: '그릭 요거트 & 차지키 소스',
+        native: 'Στραγγιστό γιαούρτι & Τζατζίκι (스트랑기스토 야우르티 & 차지키)',
+        short: '유청을 걸러내어 꾸덕하고 진한 풍미를 자랑하는 그리스식 요거트와 대표 소스입니다.',
+        desc: '그릭 요거트는 일반 요거트에서 수분(유청)을 천천히 걸러내어 단백질 함량이 높고 크리미한 식감을 냅니다. 그리스 현지에서는 아침에 타임 꿀과 호두를 곁들여 먹거나, 오이·마늘·올리브유를 섞어 만든 "차지키(Tzatziki)" 소스로 고기 요리에 곁들여 먹습니다.',
+        point: '💡 전공 포인트: 불가리아 요거트는 부드럽고 상큼한 발효 풍미가, 그릭 요거트는 유청을 뺀 진하고 꾸덕한 식감이 매력입니다.',
+        key: '핵심 키워드: 그릭 요거트, 차지키(Tzatziki), 지중해 식단, 타임 꿀'
+      },
+      {
+        cat: 'food', catLabel: '🍽️ 음식 · 국민 요리', country: '🇬🇷 GREECE',
+        emoji: '🥙', bg: 'bg-gr-gold', img: '7.png',
+        title: '수블라키 & 무사카',
+        native: 'Σουβλάκι & Μουσακάς (수블라키 & 무사카스)',
+        short: '그리스 길거리의 영혼 수블라키와 가지·다진 고기·베샤멜 소스를 겹겹이 구운 무사카입니다.',
+        desc: '수블라키(Souvlaki)는 숯불에 구운 돼지고기·닭고기 꼬치를 피타 빵에 감자튀김, 토마토, 차지키 소스와 함께 싸 먹는 그리스 대표 국민 음식입니다. 무사카(Moussaka)는 구운 가지와 양념한 다진 고기 위에 부드러운 베샤멜 소스를 얹어 오븐에 구워낸 발칸·그리스 전통 가정식입니다.',
+        point: '💡 전공 포인트: 그리스의 전통 샐러드 "호리아티키(그릭 샐러드)"에는 양젖으로 만든 페타(Feta) 치즈가 통째로 올라갑니다.',
+        key: '핵심 키워드: 수블라키, 무사카, 피타 빵, 페타 치즈, 기로스'
+      },
+      {
+        cat: 'food', catLabel: '🍽️ 음식 · 발칸 미식', country: '🇧🇬 BULGARIA',
+        emoji: '🥗', bg: 'bg-bg-rose', img: '8.png',
+        title: '숍스카 샐러드 & 바니차',
+        native: 'Шопска салата & Баница (숍스카 살라타 & 바니차)',
+        short: '불가리아 국기 색상을 닮은 국민 샐러드와 치즈를 넣어 구운 전통 페이스트리입니다.',
+        desc: '숍스카 샐러드는 오이(초록), 토마토(빨강), 그리고 하얀 시레네(Sirene) 치즈를 듬뿍 갈아 올려 불가리아 국기의 삼색을 그대로 담아낸 대표 요리입니다. 바니차(Banitsa)는 얇은 반죽 사이에 달걀과 시레네 치즈를 넣어 돌돌 말아 구운 빵으로, 아침 식사로 요거트나 아이랸(Ayran)과 함께 즐깁니다.',
+        point: '💡 전공 포인트: 새해에는 바니차 안에 행운의 쪽지(Късмети)를 넣어두고 뽑아보는 불가리아 전통 풍습이 있습니다.',
+        key: '핵심 키워드: 숍스카 샐러드, 시레네 치즈, 바니차, 아이랸'
+      },
+
+      // 문화·역사 (culture)
+      {
+        cat: 'culture', catLabel: '🎭 문화 · 정신', country: '🇬🇷 GREECE',
+        emoji: '🤝', bg: 'bg-gr-sea', img: '9.png',
+        title: '필로티모(Φιλότιμο) 정신',
+        native: 'Φιλότιμο (필로티모)',
+        short: '단어 하나로 번역하기 어려운 그리스인 고유의 명예·배려·환대 정신입니다.',
+        desc: '필로티모는 "사랑(Philos)"과 "명예(Timi)"가 결합된 말로, 대가를 바라지 않고 옳은 일을 하며 손님을 극진히 대접하는 그리스인의 삶의 태도를 의미합니다. 고대 호메로스의 서사시 《일리아스》와 《오디세이아》 속 손님 환대(크세니아, Xenia) 전통에서 이어져 오늘날까지 그리스 사회의 핵심 가치로 남아 있습니다.',
+        point: '💡 전공 포인트: 그리스어에는 "필로티모 없는 사람은 그리스인이 아니다"라는 말이 있을 정도로 중요한 문화 코드입니다.',
+        key: '핵심 키워드: 필로티모, 크세니아(환대), 호메로스, 그리스 문화'
+      },
+      {
+        cat: 'culture', catLabel: '🎭 문화 · 축제', country: '🇧🇬 BULGARIA',
+        emoji: '🌹', bg: 'bg-bg-rose', img: '10.png',
+        title: '카잔러크 장미 축제 & 마르테니차',
+        native: 'Фестивал на розата & Мартеница',
+        short: '세계 최대 장미 오일 산지의 화려한 축제와 봄을 맞이하는 빨간·하얀 실 팔찌 풍습입니다.',
+        desc: '불가리아 중부 카잔러크 "장미의 계곡"에서는 매년 6월 다마스크 장미 수확을 기념해 전통 춤 호로(Horo)와 퍼레이드가 펼쳐집니다. 또한 매년 3월 1일에는 건강과 행운을 빌며 빨간색과 하얀색 실로 엮은 "마르테니차(Martenitsa)"를 서로 선물하고, 황새나 꽃핀 나무를 보면 매달아두는 유네스코 인류무형문화유산 풍습이 있습니다.',
+        point: '💡 전공 포인트: 불가리아산 다마스크 장미 오일은 "액체 황금"이라 불리며 세계 명품 향수의 핵심 원료로 쓰입니다.',
+        key: '핵심 키워드: 카잔러크, 장미 축제, 마르테니차, 바바 마르타, 호로'
+      },
+
+      // 언어·문자 (lang)
+      {
+        cat: 'lang', catLabel: '📜 언어 · 문자', country: '🇬🇷 GREECE',
+        emoji: 'Ω', bg: 'bg-gr-gold', img: '11.png',
+        title: '그리스 문자와 서구 학문의 기원',
+        native: 'Ελληνικό αλφάβητο (엘리니코 알파비토)',
+        short: '알파(Α)부터 오메가(Ω)까지, 최초의 완전한 모음 표기 체계를 갖춘 문자입니다.',
+        desc: '기원전 8세기경 페니키아 문자를 바탕으로 모음을 추가해 완성된 그리스 문자는 라틴 문자와 키릴 문자의 모태가 되었습니다. 오늘날에도 수학·물리학·의학·철학 용어(α, β, π, Δ, Ω 등)에 광범위하게 쓰이며, 3,400년 이상 연속된 기록 역사를 가진 세계 최장수 언어 중 하나입니다.',
+        point: '💡 전공 포인트: "알파벳(Alphabet)"이라는 단어 자체가 그리스 문자 첫 두 글자인 알파(Alpha)와 베타(Beta)에서 유래했습니다.',
+        key: '핵심 키워드: 그리스 문자, 알파·오메가, 모음 문자, 어원학'
+      },
+      {
+        cat: 'lang', catLabel: '📜 언어 · 문자', country: '🇧🇬 BULGARIA',
+        emoji: 'Б', bg: 'bg-bg-plum', img: '12.png',
+        title: '키릴 문자의 탄생과 불가리아 제국',
+        native: 'Кирилица (키릴리차)',
+        short: '9세기 불가리아 제국에서 발전·보급되어 슬라브 문명의 기틀이 된 문자입니다.',
+        desc: '키릴 문자는 성 키릴과 메토디우스 형제의 제자들이 9세기 말 불가리아 제국(프레슬라프·오흐리드 학파)에서 체계화하여 보급한 문자입니다. 그리스 문자를 기반으로 슬라브어 고유의 음운을 완벽히 담아냈으며, 오늘날 불가리아가 EU에 가입하면서 키릴 문자는 EU의 공식 문자 중 하나가 되었습니다.',
+        point: '💡 전공 포인트: 불가리아에서는 매년 5월 24일을 "불가리아 교육·문화 및 슬라브 문자의 날" 공휴일로 성대하게 기념합니다.',
+        key: '핵심 키워드: 키릴 문자, 불가리아 제국, 5월 24일, 슬라브어, EU 공식 문자'
+      }
+    ];
+
+    // Render Cards
+    const grid = document.getElementById('exhibitionGrid');
+    function renderCards(filter = 'all') {
+      grid.innerHTML = '';
+      exhibits.forEach((item, idx) => {
+        if (filter !== 'all' && item.cat !== filter) return;
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.onclick = () => openModal(idx);
+        card.innerHTML = `
+        <div class="card-thumb ${item.bg}">
+          <span class="country-badge">${item.country}</span>
+          <span class="emoji">${item.emoji}</span>
+          <span class="native-bg">${item.native.split('(')[0].trim()}</span>
+          <img src="${item.img}" alt="${item.title}" onerror="this.style.display='none'">
+        </div>
+        <div class="card-body">
+          <div class="tag">${item.catLabel}</div>
+          <h3>${item.title}</h3>
+          <p>${item.short}</p>
+          <div class="card-more">전공 해설 보기 →</div>
+        </div>
+      `;
+        grid.appendChild(card);
+      });
+    }
+    renderCards('all');
+
+    function filterCards(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCards(cat);
+    }
+
+    function openModal(idx) {
+      const item = exhibits[idx];
+      document.getElementById('mCat').innerText = `${item.country} · ${item.catLabel}`;
+      document.getElementById('mTitle').innerText = item.title;
+      document.getElementById('mNative').innerText = `원어 표기: ${item.native}`;
+      document.getElementById('mDesc').innerText = item.desc;
+      document.getElementById('mPoint').innerText = item.point;
+      document.getElementById('mKey').innerText = item.key;
+      document.getElementById('modalBg').classList.add('active');
+    }
+    function closeModal(e) {
+      if (e.target.id === 'modalBg') e.target.classList.remove('active');
+    }
+
+    // --- 2. Web Audio Sound Effects ---
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, dur, type = 'sine', vol = 0.08) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + dur);
+    }
+
+    // --- 3. Word Shooting Game ---
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const majorWords = [
+      "아테네", "소피아", "필로티모", "키릴문자", "파르테논",
+      "장미축제", "에게해", "발칸반도", "키셀로믈랴코", "그릭요거트",
+      "릴라수도원", "수블라키", "플로브디프", "마르테니차", "숍스카샐러드",
+      "차지키", "무사카", "바니차", "산토리니", "아크로폴리스"
+    ];
+    const otherWords = [
+      "에펠탑", "콜로세움", "피라미드", "타지마할", "스시",
+      "탱고", "피오르드", "캥거루", "사쿠라", "자유의여신상"
+    ];
+
+    let player, bullets, clouds, score, lives, goodHits, badHits, totalDestroyed;
+    let running = false, paused = false, frame = 0, animId = null;
+    const keys = {};
+
+    window.addEventListener('keydown', e => {
+      if (['ArrowLeft', 'ArrowRight', 'Space'].includes(e.code) && running) e.preventDefault();
+      keys[e.code] = true;
+      if (e.code === 'Space' && running && !paused) shoot();
+    });
+    window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+    function shoot() {
+      bullets.push({ x: player.x, y: player.y - 20 });
+      playTone(620, 0.08, 'triangle', 0.06);
+    }
+
+    function spawnCloud() {
+      const isMajor = Math.random() < 0.65;
+      const word = isMajor
+        ? majorWords[Math.floor(Math.random() * majorWords.length)]
+        : otherWords[Math.floor(Math.random() * otherWords.length)];
+      const small = Math.random() < 0.4;
+      clouds.push({
+        x: 75 + Math.random() * (canvas.width - 150),
+        y: -30,
+        r: small ? 36 : 50,
+        pts: small ? 20 : 10,
+        speed: 1.1 + Math.min(frame / 1800, 1.8) + Math.random() * 0.5,
+        word, isMajor
+      });
+    }
+
+    function updateHUD() {
+      document.getElementById('scoreEl').innerText = score;
+      document.getElementById('livesEl').innerText = lives > 0 ? '✈️'.repeat(lives) : '💥';
+      document.getElementById('goodEl').innerText = goodHits;
+      document.getElementById('badEl').innerText = badHits;
+    }
+
+    function startGame() {
+      cancelAnimationFrame(animId);
+      player = { x: canvas.width / 2, y: canvas.height - 42, speed: 6 };
+      bullets = []; clouds = [];
+      score = 0; lives = 3; goodHits = 0; badHits = 0; totalDestroyed = 0;
+      frame = 0; running = true; paused = false;
+      updateHUD();
+      loop();
+    }
+
+    function togglePause() {
+      if (!running) return;
+      paused = !paused;
+      if (!paused) loop();
+    }
+
+    function drawGameOver() {
+      ctx.fillStyle = 'rgba(7, 17, 36, 0.85)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#e5b84b';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('GAME OVER', canvas.width / 2, 145);
+
+      ctx.fillStyle = '#f1f5f9';
+      ctx.font = '20px sans-serif';
+      ctx.fillText(`최종 점수: ${score}점`, canvas.width / 2, 200);
+      ctx.fillText(`파괴한 구름: ${totalDestroyed}개`, canvas.width / 2, 235);
+      ctx.fillText(`전공 단어 정답: ${goodHits}회  |  비전공 단어 오답: ${badHits}회`, canvas.width / 2, 270);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '15px sans-serif';
+      ctx.fillText('아래 [게임 시작 / 다시 하기] 버튼을 눌러 재도전하세요!', canvas.width / 2, 320);
+    }
+
+    function loop() {
+      if (!running || paused) return;
+      frame++;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (keys['ArrowLeft'] && player.x > 30) player.x -= player.speed;
+      if (keys['ArrowRight'] && player.x < canvas.width - 30) player.x += player.speed;
+
+      const spawnRate = Math.max(48, 95 - Math.floor(frame / 120));
+      if (frame % spawnRate === 0) spawnCloud();
+
+      ctx.font = '32px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✈️', player.x, player.y + 10);
+
+      ctx.fillStyle = '#e5b84b';
+      for (let i = bullets.length - 1; i >= 0; i--) {
+        bullets[i].y -= 8;
+        ctx.fillRect(bullets[i].x - 2.5, bullets[i].y, 5, 14);
+        if (bullets[i].y < -10) bullets.splice(i, 1);
+      }
+
+      for (let i = clouds.length - 1; i >= 0; i--) {
+        const c = clouds[i];
+        c.y += c.speed;
+
+        ctx.fillStyle = c.r < 40 ? 'rgba(229,184,75,0.22)' : 'rgba(255,255,255,0.16)';
+        ctx.beginPath();
+        ctx.ellipse(c.x, c.y, c.r + 16, c.r * 0.6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = c.r < 40 ? 'bold 12px sans-serif' : 'bold 14px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(c.word, c.x, c.y + 5);
+
+        let hit = false;
+        for (let j = bullets.length - 1; j >= 0; j--) {
+          const dx = bullets[j].x - c.x, dy = bullets[j].y - c.y;
+          if (Math.hypot(dx, dy) < c.r) {
+            bullets.splice(j, 1);
+            clouds.splice(i, 1);
+            totalDestroyed++;
+            if (c.isMajor) {
+              score += c.pts; goodHits++;
+              playTone(880, 0.12, 'sine', 0.08);
+            } else {
+              score = Math.max(0, score - 10); badHits++;
+              playTone(180, 0.18, 'sawtooth', 0.08);
+            }
+            updateHUD();
+            hit = true;
+            break;
+          }
+        }
+        if (hit) continue;
+
+        if (Math.hypot(player.x - c.x, player.y - c.y) < c.r) {
+          clouds.splice(i, 1);
+          lives--;
+          playTone(120, 0.25, 'square', 0.1);
+          updateHUD();
+          if (lives <= 0) {
+            running = false;
+            drawGameOver();
+            return;
+          }
+          continue;
+        }
+
+        if (c.y > canvas.height + 40) clouds.splice(i, 1);
+      }
+
+      animId = requestAnimationFrame(loop);
+    }
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '18px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('아래 [게임 시작] 버튼을 눌러 전공 단어 슈팅 게임을 시작하세요!', canvas.width / 2, canvas.height / 2);
+  </script>
+</body>
+
+</html>
